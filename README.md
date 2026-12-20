@@ -59,3 +59,9 @@ Set `UPDATE_OWNER_ID` to your Discord user ID on the worker. Allow direct messag
 For one-click deployment, link this repository to its own Render service and set **Auto-Deploy** to **Off**. Copy that service's [deploy hook](https://render.com/docs/deploy-hooks) into its private environment as `RENDER_DEPLOY_HOOK_URL`. Keep the URL secret and use a different hook for each service. Deploy this version manually once.
 
 Without the hook, updates are advisory. Approval rechecks the latest stable tag and commit before asking Render to deploy that exact SHA. Check Render logs for completion. Back up persistent data before upgrading. Release checks send version lookup requests to GitHub without chat content.
+
+## Render web service
+
+Run `node web.mjs` to serve the Echo website and optionally start the gateway client in the same process. Set `DISCORD_TOKEN`, `DISCORD_GUILD_ID` and `GROQ_API_KEY` in Render's private environment to enable the bot. Set `UPDATE_OWNER_ID` for owner notifications. Use only one running client per token.
+
+Free web services sleep after idle periods. Discord gateway commands cannot wake a sleeping web service. For uninterrupted gateway access use the dedicated worker configuration instead.

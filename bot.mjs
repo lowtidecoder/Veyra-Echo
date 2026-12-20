@@ -73,7 +73,7 @@ export function handler(env, request=fetch) {
   }
 }
 
-if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+export async function startBot() {
   const env=process.env
   for (const name of ['DISCORD_TOKEN','DISCORD_GUILD_ID','GROQ_API_KEY'])
     if (!env[name]?.trim()) throw Error('Missing '+name)
@@ -93,3 +93,5 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   client.on(Events.Error,()=>console.error('Discord connection error'))
   await client.login(env.DISCORD_TOKEN).catch(()=>{console.error('Check Discord token');client.destroy();process.exitCode=1})
 }
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await startBot()
