@@ -51,3 +51,11 @@ Use /privacy for private links without an AI request. Before a public launch set
 To publish the static site from this repository use GitHub Settings → Pages → Deploy from a branch → main → /docs. Its canonical URLs point to the Veyra domain. Independent operators should replace these URLs, branding and contact information with their own.
 
 Maintained by LowTideCoder · New York, USA · lowtidecoder@proton.me
+
+## Updates
+
+Set `UPDATE_OWNER_ID` to your Discord user ID on the worker. Allow direct messages from the bot. Echo checks for stable GitHub releases at startup and hourly, then sends the owner one notification per new commit per worker session. Run `/update` in the configured server to review the release, then choose **Deploy** or **Later**. The owner check applies to the command and the buttons. Release checks are cached for ten minutes.
+
+For one-click deployment, link this repository to its own Render service and set **Auto-Deploy** to **Off**. Copy that service's [deploy hook](https://render.com/docs/deploy-hooks) into its private environment as `RENDER_DEPLOY_HOOK_URL`. Keep the URL secret and use a different hook for each service. Deploy this version manually once.
+
+Without the hook, updates are advisory. Approval rechecks the latest stable tag and commit before asking Render to deploy that exact SHA. Check Render logs for completion. Back up persistent data before upgrading. Release checks send version lookup requests to GitHub without chat content.

@@ -1,3 +1,5 @@
+import {updater} from './updater.mjs'
+import {updateCommand,updateHandler,watch} from './discord-updates.mjs'
 import {Client,Events,GatewayIntentBits,MessageFlags,SlashCommandBuilder} from 'discord.js'
 import {pathToFileURL} from 'node:url'
 
@@ -22,7 +24,7 @@ const tools = Array.from(tasks.keys(), name => {
   if(name==='translate') tool.addStringOption(o=>o.setName('language').setDescription('Target language').setRequired(true).setMaxLength(50))
   return tool
 })
-export const commands = [command,privacy,help,...tools]
+export const commands = [command,privacy,help,updateCommand,...tools]
 
 export function handler(env, request=fetch) {
   const cooling = new Set()
@@ -31,7 +33,7 @@ export function handler(env, request=fetch) {
     if (!i.isChatInputCommand() || i.guildId!==env.DISCORD_GUILD_ID) return
     if (i.commandName==='help') return i.reply({
       flags:MessageFlags.Ephemeral, allowedMentions:{parse:[]},
-      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/privacy • View policies\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
+      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/privacy • View policies\n/update • Owner release checks\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
     })
     if (i.commandName==='privacy') {
       const base='https://veyra-ai-studio.viridmap32.chatgpt.site/'
@@ -75,15 +77,18 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const env=process.env
   for (const name of ['DISCORD_TOKEN','DISCORD_GUILD_ID','GROQ_API_KEY'])
     if (!env[name]?.trim()) throw Error('Missing '+name)
+  const service=updater(env), review=updateHandler(env,service)
   const client=new Client({intents:[GatewayIntentBits.Guilds]})
   client.once(Events.ClientReady,async c=>{
     try {
       const guild=await c.guilds.fetch(env.DISCORD_GUILD_ID)
       for (const definition of commands) await guild.commands.create(definition.toJSON())
       console.log('Veyra Echo ready')
+      watch(c,env,service)
     } catch {console.error('Check the guild ID and bot installation.');client.destroy();process.exitCode=1}
   })
-  const respond=handler(env)
+  const chat=handler(env)
+  const respond=async i=>{ if(!await review(i)) await chat(i) }
   client.on(Events.InteractionCreate,i=>respond(i).catch(()=>console.error('Discord reply failed')))
   client.on(Events.Error,()=>console.error('Discord connection error'))
   await client.login(env.DISCORD_TOKEN).catch(()=>{console.error('Check Discord token');client.destroy();process.exitCode=1})

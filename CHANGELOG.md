@@ -1,3 +1,7 @@
+# Veyra Echo 1.1.0
+
+The redesigned Discord guide includes five interactive examples. Echo now sends owner-only update notices and adds a seventh command, `/update`, with approval buttons for Render deployments.
+
 # Veyra Echo 1.0.0
 
 ## Six private Discord commands

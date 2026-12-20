@@ -30,8 +30,8 @@ test('privacy works without transmitting prompts',async()=>{
 })
 
 import {commands} from './bot.mjs'
-test('register six distinct commands',()=>{
-  assert.equal(new Set(commands.map(c=>c.toJSON().name)).size,6)
+test('register seven distinct commands',()=>{
+  assert.equal(new Set(commands.map(c=>c.toJSON().name)).size,7)
 })
 for(const name of ['translate','summarize','rewrite','help']) test(name+' is private',async()=>{
   let body, flags, result
@@ -47,4 +47,12 @@ for(const name of ['translate','summarize','rewrite','help']) test(name+' is pri
   assert.equal(result.content,'done')
   assert.match(body.messages[1].content,/Hello/)
   if(name==='translate') assert.match(body.messages[1].content,/French/)
+})
+
+import {updateHandler} from './discord-updates.mjs'
+test('other members cannot approve even with a button ID',async()=>{
+  const handle=updateHandler({UPDATE_OWNER_ID:'owner',DISCORD_GUILD_ID:'1'},{apply:()=>assert.fail()})
+  let reply
+  await handle({user:{id:'other'},guildId:'1',isButton:()=>true,customId:'release:v5.0.0:abc',reply:x=>reply=x})
+  assert.equal(reply.flags,64)
 })
