@@ -6,7 +6,7 @@
 
 **A Discord assistant for one server, with replies only the requester can see.**
 
-[Website](https://lowtidecoder.github.io/Veyra-Echo/) · [Join Echo Discord](https://discord.gg/pt2Z6Qaa8) · [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) · [License](LICENSE)
+[Website](https://lowtidecoder.github.io/Veyra-Echo/) · [Join Echo Discord](https://discord.gg/bttVsumf8E) · [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) · [License](LICENSE)
 
 </div>
 

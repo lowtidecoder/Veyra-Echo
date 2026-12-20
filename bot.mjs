@@ -33,7 +33,7 @@ export function handler(env, request=fetch) {
     if (!i.isChatInputCommand() || i.guildId!==env.DISCORD_GUILD_ID) return
     if (i.commandName==='help') return i.reply({
       flags:MessageFlags.Ephemeral, allowedMentions:{parse:[]},
-      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/privacy • View policies\n/update • Owner release checks\n[Join the Veyra Echo Discord](https://discord.gg/pt2Z6Qaa8)\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
+      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/privacy • View policies\n/update • Owner release checks\n[Join the Veyra Echo Discord](https://discord.gg/bttVsumf8E)\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
     })
     if (i.commandName==='privacy') {
       const base='https://veyra-ai-studio.viridmap32.chatgpt.site/'
