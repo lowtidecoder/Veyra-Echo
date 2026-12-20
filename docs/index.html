@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Veyra Echo · Private replies for Discord</title>
-<meta name="description" content="Give your Discord server an AI assistant. Summarize notes, translate a message or debug code with a reply only you can see.">
+<meta name="description" content="Deploy your own Discord bot to summarize notes, translate messages and debug code. Try the interactive examples here without connecting Discord.">
 <link rel="icon" href="veyra-echo.png"><link rel="stylesheet" href="landing.css?v=2">
 <script defer src="art.js"></script></head>
 <body class="echo"><div class="wrap">
@@ -11,8 +11,8 @@
 <main>
 <section class="hero"><div>
 <a class="kicker" href="https://github.com/lowtidecoder/Veyra-Echo/releases/tag/v1.1.0">v1.1.0 &nbsp; / &nbsp; Release notes ↗</a>
-<h1>Ask here.<br><em>Reply quietly.</em></h1><p>Give your Discord server an AI assistant. Summarize notes, translate a message or debug code with a reply only you can see.</p>
-<div class="actions"><a class="primary" href="https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo">Deploy on Render <span>↗</span></a><a href="https://discord.gg/bttVsumf8E">Echo Discord</a><a href="#demo">Try the demo ↓</a></div></div>
+<h1>Your server.<br><em>Your Echo.</em></h1><p>Deploy your own Discord bot to summarize notes, translate messages and debug code. Try the interactive examples here without connecting Discord.</p>
+<div class="actions"><a class="primary" href="https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo">Deploy your bot <span>↗</span></a><a href="https://discord.gg/bttVsumf8E">Echo Discord</a><a href="#demo">Try the demo ↓</a></div><p style="font-size:14px;margin-top:16px">Render workers require billing. You can also <a href="https://github.com/lowtidecoder/Veyra-Echo#run-locally">run Echo locally with Node.js</a>.</p></div>
 <div class="art" aria-hidden="true"><svg viewBox="0 0 600 556" preserveAspectRatio="xMidYMid slice"></svg></div></section>
 <section class="split" id="demo">
 <div><span class="meta">Interactive preview</span><h2>Try a command.</h2><p>Choose a sample to preview a reply. The demo stays in your browser. In Discord, Groq processes your text. Keep sensitive information out of prompts. Use /privacy or /help for details.</p></div>
@@ -54,7 +54,7 @@
 </section>
 <section id="setup"><span class="meta">Discord / Node.js</span>
 <h2>Bring Echo to your server.</h2>
-<div class="steps"><article><span class="num">01</span><h3>Create the bot</h3><p>Create an app in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>. Install it in your server and copy your server ID.</p></article><article><span class="num">02</span><h3>Connect Groq</h3><p>Store the bot token, server ID and <a href="https://console.groq.com/keys">Groq key</a> privately on the host. Review usage costs before deployment.</p></article><article><span class="num">03</span><h3>Start the worker</h3><p>Use Render or Node.js 24. Start one worker per token and run <code>/help</code> in your server.</p></article></div>
+<div class="steps"><article><span class="num">01</span><h3>Create the bot</h3><p>Create an app in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>. Install it in your server and copy your server ID.</p></article><article><span class="num">02</span><h3>Connect Groq</h3><p>Store the bot token, server ID and <a href="https://console.groq.com/keys">Groq key</a> privately on the host. Review usage costs before deployment.</p></article><article><span class="num">03</span><h3>Start the worker</h3><p>Deploy in your own Render account or run Node.js 24 locally. Start one worker per token and run <code>/help</code> in your server.</p></article></div>
 <a href="https://github.com/lowtidecoder/Veyra-Echo#readme">Full installation guide ↗</a></section>
 <section class="split"><div><span class="meta">Release controls</span><h2>Update on your terms.</h2></div>
 <div><p>Set your Discord owner ID to receive an alert when a stable release ships. Use /update to review it. With a private Render deploy hook, you can approve the restart directly in Discord.</p><div class="actions"><a class="primary" href="https://github.com/lowtidecoder/Veyra-Echo/releases/latest">Latest release ↗</a><a href="https://github.com/lowtidecoder/Veyra-Echo#updates">Configure updates</a></div></div></section>
