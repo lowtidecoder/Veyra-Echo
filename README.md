@@ -1,13 +1,42 @@
+<div align="center">
+
+<img src="docs/echo.webp" alt="" width="104">
+
 # Veyra Echo
 
-A single-server Discord assistant. Try `/echo prompt:Explain recursion code:True`. Only the person asking sees the response. Echo sends the supplied prompt to Groq and reads no channel history. Do not submit sensitive information. Anyone allowed to use the command can consume your quota. Restrict it in Discord server integration settings and monitor usage.
+**A Discord assistant for one server, with replies only the requester can see.**
 
-1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Name it Veyra Echo. Upload the [avatar](https://veyra-ai-studio.viridmap32.chatgpt.site/echo.webp) or the PNG from the static website ZIP. Under Bot, generate a token and keep it private.
+[Website](https://lowtidecoder.github.io/Veyra-Echo/) · [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) · [License](LICENSE)
+
+</div>
+
+## Try Echo
+
+| In Discord | What happens |
+| --- | --- |
+| `/echo prompt:Explain recursion code:True` | Get a coding-focused explanation. Prompts can be up to 1,500 characters. |
+| `/privacy` | Read the operator’s policy links without making an AI request. |
+
+> **Who sees your prompt?** Echo sends your prompt to Groq and reads no channel history. Keep sensitive information out of prompts. Anyone with command access can use your quota, so restrict access in Discord’s server integration settings and monitor usage.
+
+## Setup
+
+1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Name it Veyra Echo. Upload the [avatar](docs/echo.webp) or the PNG from the static website ZIP. Under Bot, generate a token and keep it private.
 2. Install the application to your server using Guild Install with bot and applications.commands scopes. Grant View Channels and Send Messages where needed. Leave the Interactions Endpoint URL empty for gateway delivery. Enable Developer Mode in Discord Advanced settings and right-click your server to copy the server ID.
 3. Create a [Groq key](https://console.groq.com/keys). [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) and enter DISCORD_TOKEN, DISCORD_GUILD_ID (server ID) and GROQ_API_KEY in the private environment fields. Review the worker price and Groq usage costs before confirming. Never commit credentials or put them in the static site.
 4. Wait for “Veyra Echo ready” in worker logs, then try /echo. Updates require a manual redeploy. Optional GROQ_MODEL overrides the default llama-3.3-70b-versatile.
 
-For local hosting use Node.js 24, run `npm ci` in this folder, set the same private environment variables and run `npm start`. Run tests with `npm test`. Use one worker per bot token.
+## Run locally
+
+Install **Node.js 24** and set `DISCORD_TOKEN`, `DISCORD_GUILD_ID` and `GROQ_API_KEY` in your private environment. Run one worker per token. Stop any hosted worker before starting the same bot locally.
+
+```bash
+git clone https://github.com/lowtidecoder/Veyra-Echo.git
+cd Veyra-Echo
+npm ci
+npm test
+npm start
+```
 
 ## Website and policies
 
