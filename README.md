@@ -15,6 +15,10 @@
 | In Discord | What happens |
 | --- | --- |
 | `/echo prompt:Explain recursion code:True` | Get a coding-focused explanation. Prompts can be up to 1,500 characters. |
+| `/summarize text:Meeting notes…` | Extract up to five key points. |
+| `/rewrite text:Please review this draft` | Improve clarity while keeping the original meaning. |
+| `/translate text:See you tomorrow language:Spanish` | Translate your text into the language you specify. |
+| `/help` | See the command list without an AI request. |
 | `/privacy` | Read the operator’s policy links without making an AI request. |
 
 > **Who sees your prompt?** Echo sends your prompt to Groq and reads no channel history. Keep sensitive information out of prompts. Anyone with command access can use your quota, so restrict access in Discord’s server integration settings and monitor usage.

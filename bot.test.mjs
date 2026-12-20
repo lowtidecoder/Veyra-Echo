@@ -28,3 +28,23 @@ test('privacy works without transmitting prompts',async()=>{
   assert.equal(reply.flags,64)
   assert.match(reply.content,/echo-privacy.html/)
 })
+
+import {commands} from './bot.mjs'
+test('register six distinct commands',()=>{
+  assert.equal(new Set(commands.map(c=>c.toJSON().name)).size,6)
+})
+for(const name of ['translate','summarize','rewrite','help']) test(name+' is private',async()=>{
+  let body, flags, result
+  const run=handler({DISCORD_GUILD_ID:'1'},async (_,opts)=>{
+    body=JSON.parse(opts.body)
+    return {ok:true,json:async()=>({choices:[{message:{content:'done'}}]})}
+  })
+  await run({guildId:'1',user:{id:'u'},commandName:name,isChatInputCommand:()=>true,
+    options:{getString:k=>k==='language'?'French':'Hello'},
+    deferReply:o=>flags=o.flags,editReply:o=>result=o,reply:o=>flags=o.flags})
+  assert.equal(flags,64)
+  if(name==='help') return assert.equal(body,undefined)
+  assert.equal(result.content,'done')
+  assert.match(body.messages[1].content,/Hello/)
+  if(name==='translate') assert.match(body.messages[1].content,/French/)
+})

@@ -358,7 +358,35 @@
       .cta-row { justify-content: center; }
       .grid-3 { grid-template-columns: 1fr; }
     }
-  </style>
+
+    :root{color-scheme:dark}
+    .hero{position:relative;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0 -3%;z-index:-1;background:radial-gradient(ellipse at 72% 48%,#6554ec30,transparent 65%);pointer-events:none}
+    .hero h1 em,.hero h1 span{background:linear-gradient(110deg,#cdb7ff,#89edff);background-clip:text;color:transparent}
+    :focus-visible{outline:3px solid #9feaff;outline-offset:4px}
+    .discord-tabs,.nav-links,nav{flex-wrap:wrap}
+    .discord-card,.card,.finder{box-shadow:0 16px 60px #03031545}
+    .finder{min-width:0;background:linear-gradient(145deg,#201e40,#111127);border:1px solid #ffffff26;border-radius:22px;padding:22px;text-align:left}
+    .finder label{display:flex;align-items:center;gap:10px;font-weight:700}
+    .finder label small{margin-left:auto;font-size:11px;letter-spacing:1px;color:#a1eaff}
+    .finder input{background:#09091a;border:1px solid #ffffff32;border-radius:10px;color:white;padding:13px;width:100%;font:inherit;margin:16px 0 6px}
+    .finder li{padding:11px 0;list-style:none;border-bottom:1px solid #ffffff16;font-size:14px}
+    .finder li:last-child{border:0}
+    .finder li span{display:block;color:#c4c2df;margin-top:3px}
+    .mark-wrap{background:repeating-radial-gradient(circle,#0000 0 32px,#ad9eff23 33px 34px);border-radius:50%;padding:24px}
+    .mark{filter:drop-shadow(0 0 35px #9070ff66)}
+    .tab-btn.active{box-shadow:inset 0 -2px #a1eaff}
+    @media(max-width:700px){
+      nav{justify-content:center;gap:10px;padding:14px 0;height:auto}
+      .nav-links{justify-content:center;gap:12px;font-size:13px}
+      .card,.finder,.discord-card,.grid-2>*{min-width:0;overflow-wrap:anywhere}
+      .discord-tabs{padding:10px;gap:5px}
+      .tab-btn{padding:9px}
+      .compare{overflow:auto}
+      .hero{padding:36px 0}
+      .hero:before{inset:0}
+    }
+</style>
 </head>
 <body>
   <header>
@@ -381,9 +409,9 @@
   <main class="container">
     <section class="hero">
       <div>
-        <span class="eyebrow">DISCORD &nbsp;/&nbsp; OPEN SOURCE</span>
+        <span class="eyebrow">DISCORD &nbsp;/&nbsp; VERSION 1.0</span>
         <h1>Veyra <span>Echo</span></h1>
-        <p class="lead">An open-source AI bot for Discord. Ask a question or work through a bug without filling the channel with replies.</p>
+        <p class="lead">Turn notes into a summary, polish a draft or translate a message. Only you see the reply in Discord. Groq processes the text you submit.</p>
         <div class="cta-row">
           <a class="cta" href="https://github.com/lowtidecoder/Veyra-Echo">Get the bot on GitHub ↗</a>
           <a class="btn-secondary" href="https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo">Deploy to Render ↗</a>
@@ -395,13 +423,14 @@
     </section>
 
     <section id="try">
-      <h2>Try it in your server</h2>
-      <p class="section-lead">Once your admin installs Echo, type <code>/echo</code> and enter your question. Set <code>code</code> to true for debugging help and a suggested test.</p>
+      <h2>Explore the commands</h2>
+      <p class="section-lead">Pick an example to preview a reply. These examples run locally. In Discord, use <code>/help</code> for the command list or <code>/privacy</code> for policies.</p>
 
       <div class="discord-card" aria-label="Interactive Discord /echo preview">
         <div class="discord-tabs">
           <button class="tab-btn active" type="button" onclick="setMode('code', this)">Code mode</button>
           <button class="tab-btn" type="button" onclick="setMode('chat', this)">General chat</button>
+          <button class="tab-btn" type="button" onclick="setMode('summarize', this)">Summarize</button><button class="tab-btn" type="button" onclick="setMode('rewrite', this)">Rewrite</button><button class="tab-btn" type="button" onclick="setMode('translate', this)">Translate</button>
         </div>
 
         <div class="command-bar" id="cmd-display">
@@ -414,7 +443,7 @@
             <div class="bot-header">
               Veyra Echo <span class="app-pill">App</span>
             </div>
-            <div class="bot-text" id="bot-reply">
+            <div class="bot-text" id="bot-reply" aria-live="polite">
               Check your loop bound: <code>i &lt; arr.length - 1</code> stops one element early. Update it to <code>i &lt; arr.length</code> and verify with a quick test like <code>[10, 20]</code>.
             </div>
             <div class="ephemeral">Only you see the reply in Discord · Use <code>/privacy</code> for the policies</div>
@@ -474,6 +503,9 @@
 
   <script>
     const modes = {
+      summarize: {cmd: '<span class="cmd">/summarize</span> text: We agreed to launch Friday. Sam will check the mobile layout first.', reply: '• Launch on Friday.<br>• Sam checks mobile before launch.'},
+      rewrite: {cmd: '<span class="cmd">/rewrite</span> text: hey could u check the patch when u have a sec', reply: 'Could you review the patch when you have a moment?'},
+      translate: {cmd: '<span class="cmd">/translate</span> text: See you tomorrow! language: Spanish', reply: '¡Hasta mañana!'},
       code: {
         cmd: '<span class="cmd">/echo</span> <span class="arg">prompt:</span> Why does my loop skip the last item? <span class="arg">code:</span> True',
         reply: 'Check your loop bound: <code>i &lt; arr.length - 1</code> stops one element early. Update it to <code>i &lt; arr.length</code> and verify with a quick test like <code>[10, 20]</code>.'
@@ -484,9 +516,14 @@
       }
     };
 
+    function syncTabs(){
+      document.querySelectorAll('.tab-btn').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))))
+    }
+    syncTabs()
     function setMode(mode, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      syncTabs();
       document.getElementById('cmd-display').innerHTML = modes[mode].cmd;
       document.getElementById('bot-reply').innerHTML = modes[mode].reply;
     }
