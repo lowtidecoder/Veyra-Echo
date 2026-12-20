@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/echo.webp" alt="" width="104">
+<img src="docs/veyra-echo.png" alt="" width="104">
 
 # Veyra Echo
 
@@ -25,7 +25,7 @@
 
 ## Setup
 
-1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Name it Veyra Echo. Upload the [avatar](docs/echo.webp) or the PNG from the static website ZIP. Under Bot, generate a token and keep it private.
+1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Name it Veyra Echo. Upload the [avatar](docs/veyra-echo.png) or the PNG from the static website ZIP. Under Bot, generate a token and keep it private.
 2. Install the application to your server using Guild Install with bot and applications.commands scopes. Grant View Channels and Send Messages where needed. Leave the Interactions Endpoint URL empty for gateway delivery. Enable Developer Mode in Discord Advanced settings and right-click your server to copy the server ID.
 3. Create a [Groq key](https://console.groq.com/keys). [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) and enter DISCORD_TOKEN, DISCORD_GUILD_ID (server ID) and GROQ_API_KEY in the private environment fields. Review the worker price and Groq usage costs before confirming. Never commit credentials or put them in the static site.
 4. Wait for “Veyra Echo ready” in worker logs, then try /echo. Updates require a manual redeploy. Optional GROQ_MODEL overrides the default llama-3.3-70b-versatile.
