@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/veyra-echo.png" alt="" width="104">
+<img src="docs/veyra-echo.png" alt="Veyra Echo logo" width="104">
 
 # Veyra Echo
 
