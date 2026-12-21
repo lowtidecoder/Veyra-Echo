@@ -30,8 +30,8 @@ test('privacy works without transmitting prompts',async()=>{
 })
 
 import {commands} from './bot.mjs'
-test('register eight distinct commands',()=>{
-  assert.equal(new Set(commands.map(c=>c.toJSON().name)).size,8)
+test('register nine distinct commands',()=>{
+  assert.equal(new Set(commands.map(c=>c.toJSON().name)).size,9)
 })
 for(const name of ['translate','summarize','rewrite','help']) test(name+' is private',async()=>{
   let body, flags, result
