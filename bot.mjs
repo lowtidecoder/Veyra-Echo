@@ -1,4 +1,4 @@
-import {checks,checksHandler} from './checks.mjs'
+import {supportCommand,supportHandler} from './support.mjs'
 import {updater} from './updater.mjs'
 import {updateCommand,updateHandler,watch} from './discord-updates.mjs'
 import {Client,Events,GatewayIntentBits,MessageFlags,SlashCommandBuilder} from 'discord.js'
@@ -25,25 +25,25 @@ const tools = Array.from(tasks.keys(), name => {
   if(name==='translate') tool.addStringOption(o=>o.setName('language').setDescription('Target language').setRequired(true).setMaxLength(50))
   return tool
 })
-export const commands = [command,privacy,help,checks,updateCommand,...tools]
+export const commands = [command,privacy,help,updateCommand,supportCommand,...tools]
 
-export function handler(env, request=fetch) {
-  const showChecks = checksHandler(env,request)
+export function handler(env, request=fetch, loadSupportSdk) {
+  const support=supportHandler(env,loadSupportSdk)
   const cooling = new Set()
   let busy = 0
   return async i=>{
     if (!i.isChatInputCommand() || i.guildId!==env.DISCORD_GUILD_ID) return
-    if (i.commandName==='checks') return showChecks(i)
+    if (i.commandName==='support') return support(i)
     if (i.commandName==='help') return i.reply({
       flags:MessageFlags.Ephemeral, allowedMentions:{parse:[]},
-      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/privacy • View policies\n/checks • View your Veyra checks (sends Discord user and server IDs to Veyra)\n/update • Owner release checks\n[Join the Veyra Echo Discord](https://discord.gg/bttVsumf8E)\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
+      content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/support • Look up a public FAQ topic\n/privacy • View policies\n/update • Owner release checks\n[Join the Veyra Echo Discord](https://discord.gg/bttVsumf8E)\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
     })
     if (i.commandName==='privacy') {
       const base='https://veyra-ai-studio.viridmap32.chatgpt.site/'
       const policy=env.PRIVACY_URL || base+'echo-privacy.html'
       const terms=env.TERMS_URL || base+'echo-terms.html'
       return i.reply({flags:MessageFlags.Ephemeral,allowedMentions:{parse:[]},
-        content:'Echo sends AI command inputs to Groq. Avoid sensitive data. Contact the server operator for deletion requests. [Privacy]('+policy+') · [Terms]('+terms+')'})
+        content:'Echo sends AI command inputs to Groq. /support sends only the public FAQ topic you select, never messages or channel history. Avoid sensitive data. Contact the server operator for deletion requests. [Privacy]('+policy+') · [Terms]('+terms+')'})
     }
     const task = tasks.get(i.commandName)
     if (!task && i.commandName!=='echo') return

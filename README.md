@@ -66,14 +66,6 @@ Run `node web.mjs` to serve the interactive examples and deployment guide withou
 
 To run your own bot, follow [Setup](#setup) and use `npm start` on Node.js 24 or deploy the separate Render worker. Render workers require billing information. Review hosting and Groq costs before confirming.
 
-### Optional Veyra AI schedule checks
+## Optional public FAQ lookup
 
-With Veyra AI 1.7.0 beta 9 or later, `/checks` shows up to three scheduled
-README outcomes privately. It sends Discord user and server IDs to the
-configured Veyra server. It never sends a prompt to Groq or modifies schedules.
-
-Set `VEYRA_AI_ORIGIN` to the trusted HTTPS origin without a trailing slash,
-`VEYRA_ECHO_SENDERS` to comma-separated Discord IDs and `VEYRA_ECHO_SECRET`
-to the independent shared secret configured on Veyra AI. Configure the same
-guild and verified sender mappings there. See the Veyra AI README for setup.
-Keep the secret private. Anyone with it can impersonate a mapped sender.
+Set `VEYRA_SUPPORT_ORIGIN` to the verified HTTPS origin of a deployed Veyra Public Support API (the origin only, with no path). Restart Echo after setting it. Do not set an origin that isn't deployed. No additional token is needed. The `/support topic:` command offers fixed public topics. It sends only the selected preset topic through `@lowtidecoder/veyra-support` to look up a published answer, and replies privately in Discord. Existing Groq commands are unchanged. Echo does not send member or server IDs, private messages, transcripts, or free-text questions to the support API. If the API is not configured, cannot answer, or fails, the command links to the public docs instead.
