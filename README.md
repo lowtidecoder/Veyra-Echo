@@ -69,3 +69,9 @@ To run your own bot, follow [Setup](#setup) and use `npm start` on Node.js 24 or
 ## Optional public FAQ lookup
 
 Set `VEYRA_SUPPORT_ORIGIN` to the verified HTTPS origin of a deployed Veyra Public Support API (the origin only, with no path). Restart Echo after setting it. Do not set an origin that isn't deployed. No additional token is needed. The `/support topic:` command offers fixed public topics. It sends only the selected preset topic through `@lowtidecoder/veyra-support` to look up a published answer, and replies privately in Discord. Existing Groq commands are unchanged. Echo does not send member or server IDs, private messages, transcripts, or free-text questions to the support API. If the API is not configured, cannot answer, or fails, the command links to the public docs instead.
+
+## Optional private README checks
+
+Set `VEYRA_AI_ORIGIN` to the verified HTTPS origin of the Veyra API, `VEYRA_ECHO_SECRET` to its bearer secret, and `VEYRA_ECHO_SENDERS` to a comma-separated allowlist of Discord user IDs. Restart Echo after changing these values. `/checks` is available only to the configured guild and allowlisted users, replies ephemerally, and sends no Discord prompt or message content.
+
+The checks branch CI runs tests only. A previously published beta tag is never changed or recreated by branch validation; a new release requires an explicit, separately reviewed release operation.
