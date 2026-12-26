@@ -44,3 +44,18 @@ test('checks the canonical organization repository without following redirects',
   })
   assert.equal(urls.length,2)
 })
+
+test('stable updates compare correctly when installed Echo is a prerelease',()=>{
+  for(const current of ['1.2.0-beta.1','1.2.0-rc.2+build.7']){
+    assert.equal(newer('v1.2.0',current),true)
+    assert.equal(newer('v1.2.1',current),true)
+    assert.equal(newer('v1.1.99',current),false)
+    assert.equal(newer('v1.2.1-beta.1',current),false)
+  }
+  assert.equal(newer('v1.2.0','1.2.0+rebuild.2'),false)
+  assert.equal(newer('v1.2.1','1.2.0+rebuild.2'),true)
+  for(const current of ['unknown','1.2','1.2.x','1.2.0-','1.2.0-beta..1','1.2.0-beta.01']){
+    assert.equal(newer('v99.0.0',current),false)
+  }
+  assert.equal(newer('v01.2.0','1.0.0'),false)
+})
