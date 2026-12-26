@@ -6,7 +6,7 @@
 
 **A Discord assistant for one server, with replies only the requester can see.**
 
-[Website](https://lowtidecoder.github.io/Veyra-Echo/) · [Join Echo Discord](https://discord.gg/bttVsumf8E) · [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) · [License](LICENSE)
+[Website](https://veyra-ai-studio.github.io/Veyra-Echo/) · [Join Echo Discord](https://discord.gg/bttVsumf8E) · [Deploy to Render](https://render.com/deploy?repo=https://github.com/Veyra-AI-Studio/Veyra-Echo) · [License](LICENSE)
 
 </div>
 
@@ -27,7 +27,7 @@
 
 1. Create a dedicated application in the [Discord Developer Portal](https://discord.com/developers/applications). Name it Veyra Echo. Upload the [avatar](docs/veyra-echo.png) or the PNG from the static website ZIP. Under Bot, generate a token and keep it private.
 2. Install the application to your server using Guild Install with bot and applications.commands scopes. Grant View Channels and Send Messages where needed. Leave the Interactions Endpoint URL empty for gateway delivery. Enable Developer Mode in Discord Advanced settings and right-click your server to copy the server ID.
-3. Create a [Groq key](https://console.groq.com/keys). [Deploy to Render](https://render.com/deploy?repo=https://github.com/lowtidecoder/Veyra-Echo) and enter DISCORD_TOKEN, DISCORD_GUILD_ID (server ID) and GROQ_API_KEY in the private environment fields. Review the worker price and Groq usage costs before confirming. Never commit credentials or put them in the static site.
+3. Create a [Groq key](https://console.groq.com/keys). [Deploy to Render](https://render.com/deploy?repo=https://github.com/Veyra-AI-Studio/Veyra-Echo) and enter DISCORD_TOKEN, DISCORD_GUILD_ID (server ID) and GROQ_API_KEY in the private environment fields. Review the worker price and Groq usage costs before confirming. Never commit credentials or put them in the static site.
 4. Wait for “Veyra Echo ready” in worker logs, then try /echo. Updates require a manual redeploy. Optional GROQ_MODEL overrides the default llama-3.3-70b-versatile.
 
 ## Run locally
@@ -35,7 +35,7 @@
 Install **Node.js 24** and set `DISCORD_TOKEN`, `DISCORD_GUILD_ID` and `GROQ_API_KEY` in your private environment. Run one worker per token. Stop any hosted worker before starting the same bot locally.
 
 ```bash
-git clone https://github.com/lowtidecoder/Veyra-Echo.git
+git clone https://github.com/Veyra-AI-Studio/Veyra-Echo.git
 cd Veyra-Echo
 npm ci
 npm test
@@ -44,7 +44,7 @@ npm start
 
 ## Website and policies
 
-[Echo website](https://veyra-ai-studio.viridmap32.chatgpt.site/echo.html) · [Terms](https://veyra-ai-studio.viridmap32.chatgpt.site/echo-terms.html) · [Privacy](https://veyra-ai-studio.viridmap32.chatgpt.site/echo-privacy.html)
+[Echo website](https://veyra-ai-studio.github.io/Veyra-Echo/) · [Terms](https://veyra-ai-studio.github.io/Veyra-Echo/echo-terms.html) · [Privacy](https://veyra-ai-studio.github.io/Veyra-Echo/echo-privacy.html)
 
 Use /privacy for private links without an AI request. Before a public launch set your own operator-specific PRIVACY_URL and TERMS_URL environment variables and enter the same URLs in the Discord Developer Portal. Update the linked policies when you change providers, logging or retention. Veyra’s defaults describe the original installation.
 

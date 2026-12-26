@@ -26,7 +26,8 @@ test('privacy works without transmitting prompts',async()=>{
   const run=handler({DISCORD_GUILD_ID:'1'},()=>assert.fail())
   await run({isChatInputCommand:()=>true,commandName:'privacy',guildId:'1',reply:o=>reply=o})
   assert.equal(reply.flags,64)
-  assert.match(reply.content,/echo-privacy.html/)
+  assert.ok(reply.content.includes('https://veyra-ai-studio.github.io/Veyra-Echo/echo-privacy.html'))
+  assert.ok(reply.content.includes('https://veyra-ai-studio.github.io/Veyra-Echo/echo-terms.html'))
 })
 
 import {commands} from './bot.mjs'

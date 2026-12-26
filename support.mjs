@@ -8,7 +8,7 @@ const topics=Object.freeze({
   'veyra-echo':'About Veyra Echo',
   'bug-report':'Reporting a Veyra AI bug',
 })
-const docs='https://github.com/lowtidecoder/Veyra-AI'
+const docs='https://github.com/Veyra-AI-Studio/Veyra-AI'
 export const supportCommand=new SlashCommandBuilder()
   .setName('support').setDescription('Look up a published Veyra FAQ topic without sending your messages.')
   .addStringOption(o=>o.setName('topic').setDescription('A public FAQ topic').setRequired(true)
@@ -24,7 +24,8 @@ function format(result){
   const links=(Array.isArray(result.sources)?result.sources:[]).slice(0,2).flatMap(source=>{
     try{
       const url=new URL(source)
-      const projectDoc=url.host==='github.com'&&/^\/lowtidecoder\/(?:veyra-ai|veyra-echo)(?:\/|$)/i.test(url.pathname)
+      const projectDoc=url.host==='github.com'&&/^\/(?:lowtidecoder|veyra-ai-studio)\/(?:veyra-ai|veyra-echo)(?:\/|$)/i.test(url.pathname)
+      if(projectDoc)url.pathname=url.pathname.replace(/^\/lowtidecoder\//i,'/Veyra-AI-Studio/')
       const ticketDoc=url.host==='cerberustickets.wispbyte.app'&&url.pathname==='/'&&!url.search
       if(url.protocol!=='https:'||url.username||url.password||(!projectDoc&&!ticketDoc)||url.href.length>210||/[<>]/.test(url.href))return []
       return ['<'+url.href+'>']

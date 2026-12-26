@@ -42,7 +42,7 @@ export function handler(env, request=fetch, loadSupportSdk) {
       content:'**Veyra Echo**\n/echo • Ask a question, with optional code mode\n/summarize • Pull out key points\n/rewrite • Polish a draft\n/translate • Choose a target language\n/support • Look up a public FAQ topic\n/checks • View allowlisted README checks\n/privacy • View policies\n/update • Owner release checks\n[Join the Veyra Echo Discord](https://discord.gg/bttVsumf8E)\n\nAI requests go to Groq. Leave out sensitive data. Replies are private in Discord. Wait 15 seconds between requests.'
     })
     if (i.commandName==='privacy') {
-      const base='https://veyra-ai-studio.viridmap32.chatgpt.site/'
+      const base='https://veyra-ai-studio.github.io/Veyra-Echo/'
       const policy=env.PRIVACY_URL || base+'echo-privacy.html'
       const terms=env.TERMS_URL || base+'echo-terms.html'
       return i.reply({flags:MessageFlags.Ephemeral,allowedMentions:{parse:[]},
