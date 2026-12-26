@@ -9,6 +9,14 @@ const topics=Object.freeze({
   'bug-report':'Reporting a Veyra AI bug',
 })
 const docs='https://github.com/Veyra-AI-Studio/Veyra-AI'
+const ticketCommands='https://github.com/Cerberus-Bots/Cerberus-Tickets#commands'
+const ticketPrivacy='https://github.com/Cerberus-Bots/Cerberus-Tickets#privacy-and-transcripts'
+const ticketDocs=new Map([
+  ['https://cerberustickets.wispbyte.app/#commands',ticketCommands],
+  ['https://cerberustickets.wispbyte.app/#privacy',ticketPrivacy],
+  [ticketCommands,ticketCommands],
+  [ticketPrivacy,ticketPrivacy],
+])
 export const supportCommand=new SlashCommandBuilder()
   .setName('support').setDescription('Look up a published Veyra FAQ topic without sending your messages.')
   .addStringOption(o=>o.setName('topic').setDescription('A public FAQ topic').setRequired(true)
@@ -21,16 +29,17 @@ const markdownEscape=value=>Array.from(value,c=>'_*~|>['.includes(c)||c.charCode
 function format(result){
   if(typeof result?.answer!=='string' || !result.answer.trim())throw Error('Unexpected support answer')
   const text=markdownEscape(result.answer.trim()).slice(0,1430)
-  const links=(Array.isArray(result.sources)?result.sources:[]).slice(0,2).flatMap(source=>{
+  const links=[...new Set((Array.isArray(result.sources)?result.sources:[]).slice(0,2).flatMap(source=>{
     try{
+      if(typeof source!=='string')return []
+      if(ticketDocs.has(source))return ['<'+ticketDocs.get(source)+'>']
       const url=new URL(source)
       const projectDoc=url.host==='github.com'&&/^\/(?:lowtidecoder|veyra-ai-studio)\/(?:veyra-ai|veyra-echo)(?:\/|$)/i.test(url.pathname)
       if(projectDoc)url.pathname=url.pathname.replace(/^\/lowtidecoder\//i,'/Veyra-AI-Studio/')
-      const ticketDoc=url.host==='cerberustickets.wispbyte.app'&&url.pathname==='/'&&!url.search
-      if(url.protocol!=='https:'||url.username||url.password||(!projectDoc&&!ticketDoc)||url.href.length>210||/[<>]/.test(url.href))return []
+      if(url.protocol!=='https:'||url.username||url.password||!projectDoc||url.href.length>210||/[<>]/.test(url.href))return []
       return ['<'+url.href+'>']
     }catch{return []}
-  })
+  }))]
   return text+'\n\nPublic documentation: '+(links.length?links.join(' · '):'<'+docs+'>')
 }
 
