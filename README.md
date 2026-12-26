@@ -73,3 +73,5 @@ Set `VEYRA_SUPPORT_ORIGIN` to the verified HTTPS origin of a deployed Veyra Publ
 ## Optional private README checks
 
 Set `VEYRA_AI_ORIGIN` to the verified HTTPS origin of the Veyra API, `VEYRA_ECHO_SECRET` to its bearer secret, and `VEYRA_ECHO_SENDERS` to a comma-separated allowlist of Discord user IDs. Restart Echo after changing these values. `/checks` is available only to the configured guild and allowlisted users, replies ephemerally, and sends no Discord prompt or message content.
+
+The checks branch CI runs tests only. A previously published beta tag is never changed or recreated by branch validation; a new release requires an explicit, separately reviewed release operation.
