@@ -1,6 +1,6 @@
 // Server only. Never pass the hook to a browser or a Discord interaction.
 import {readFileSync} from 'node:fs'
-const repo = 'lowtidecoder/Veyra-Echo'
+const repo = 'Veyra-AI-Studio/Veyra-Echo'
 export const installed = JSON.parse(readFileSync(new URL('./package.json',import.meta.url))).version
 export const page = 'https://github.com/'+repo+'/releases'
 const api = 'https://api.github.com/repos/'+repo
