@@ -26,3 +26,21 @@ test('only the reviewed release can trigger a single pinned deployment',async()=
   assert.equal(await service.apply(tag,sha),false)
   assert.equal(count,1)
 })
+
+test('checks the canonical organization repository without following redirects',async()=>{
+  const sha='c'.repeat(40)
+  const urls=[]
+  const request=async(url,options)=>{
+    urls.push(url)
+    assert.equal(options.redirect,'error')
+    if(url==='https://api.github.com/repos/Veyra-AI-Studio/Veyra-Echo/releases/latest')
+      return Response.json({tag_name:'v99.0.0'})
+    if(url==='https://api.github.com/repos/Veyra-AI-Studio/Veyra-Echo/commits/v99.0.0')
+      return Response.json({sha})
+    return new Response(null,{status:301,headers:{Location:'https://api.github.com/repositories/1501711564/releases/latest'}})
+  }
+  assert.deepEqual(await updater({},request).check(),{
+    tag:'v99.0.0',sha,url:'https://github.com/Veyra-AI-Studio/Veyra-Echo/releases/tag/v99.0.0',enabled:false,submitted:false,
+  })
+  assert.equal(urls.length,2)
+})

@@ -36,7 +36,8 @@ test('support uses the SDK with only a preset topic and replies privately withou
   assert.match(f.replies[0].content,/Use Docker/)
   assert.ok(!f.replies[0].content.includes('not-veyra.example'))
   assert.ok(!f.replies[0].content.includes('http://'))
-  assert.match(f.replies[0].content,/github.com\/lowtidecoder/)
+  assert.match(f.replies[0].content,/github.com\/Veyra-AI-Studio\/Veyra-AI/)
+  assert.ok(!f.replies[0].content.includes('github.com/lowtidecoder'))
   assert.deepEqual(f.replies[0].allowedMentions,{parse:[]})
 })
 test('support needs configuration, rejects unknown topics, and ignores other guilds',async()=>{
@@ -87,4 +88,17 @@ test('the pinned SDK sends only its curated question over the support transport 
   assert.equal(fetched,1)
   assert.match(f.replies[0].content,/Use Docker/)
   assert.match(f.replies[0].content,/run-with-docker/)
+})
+
+test('support accepts only exact canonical repositories, preserving the selected docs fragment',async()=>{
+  const f=input()
+  const run=handler({DISCORD_GUILD_ID:'guild',VEYRA_SUPPORT_ORIGIN:'https://support.example'},()=>assert.fail(),async()=>({
+    createSupportClient:()=>({lookup:async()=>({
+      answer:'Published documentation.',
+      sources:['https://github.com/Veyra-AI-Studio/Veyra-Echo#readme','https://github.com/Veyra-AI-Studio/Veyra-Echo-malicious'],
+    })}),
+  }))
+  await run(f.i)
+  assert.match(f.replies[0].content,/Veyra-AI-Studio\/Veyra-Echo#readme/)
+  assert.ok(!f.replies[0].content.includes('Veyra-Echo-malicious'))
 })
