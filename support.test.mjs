@@ -102,3 +102,72 @@ test('support accepts only exact canonical repositories, preserving the selected
   assert.match(f.replies[0].content,/Veyra-AI-Studio\/Veyra-Echo#readme/)
   assert.ok(!f.replies[0].content.includes('Veyra-Echo-malicious'))
 })
+
+const ticketCommands='https://github.com/Cerberus-Bots/Cerberus-Tickets#commands'
+const ticketPrivacy='https://github.com/Cerberus-Bots/Cerberus-Tickets#privacy-and-transcripts'
+const oldTicketCommands='https://cerberustickets.wispbyte.app/#commands'
+const oldTicketPrivacy='https://cerberustickets.wispbyte.app/#privacy'
+test('support renders canonical Tickets links from an updated SDK and normalizes exact legacy aliases',async()=>{
+  const cases=[
+    {sources:[ticketCommands,ticketPrivacy],expected:[ticketCommands,ticketPrivacy]},
+    {sources:[oldTicketCommands,oldTicketPrivacy],expected:[ticketCommands,ticketPrivacy]},
+    {sources:[oldTicketCommands,ticketCommands],expected:[ticketCommands]},
+  ]
+  for(const {sources,expected} of cases){
+    const f=input()
+    const run=handler({DISCORD_GUILD_ID:'guild',VEYRA_SUPPORT_ORIGIN:'https://support.example'},()=>assert.fail(),async()=>({
+      createSupportClient:()=>({lookup:async()=>({answer:'Published ticket documentation.',sources})}),
+    }))
+    await run(f.i)
+    assert.equal(f.replies[0].content,'Published ticket documentation.\n\nPublic documentation: '+expected.map(url=>'<'+url+'>').join(' · '))
+    assert.deepEqual(f.replies[0].allowedMentions,{parse:[]})
+  }
+})
+test('Tickets source allowlist rejects lookalikes, arbitrary paths, fragments, queries and credentials',async()=>{
+  const cases=[
+    'https://github.com/Cerberus-Bots/Cerberus-Tickets-malicious#commands',
+    'https://github.com/Cerberus-Bots/Cerberus-Tickets/issues/1#commands',
+    'https://github.com/Cerberus-Bots/Cerberus-Tickets?redirect=evil#commands',
+    'https://github.com/Cerberus-Bots/Cerberus-Tickets#not-a-known-topic',
+    'https://user@github.com/Cerberus-Bots/Cerberus-Tickets#commands',
+    'https://github.com.evil.example/Cerberus-Bots/Cerberus-Tickets#commands',
+    'http://github.com/Cerberus-Bots/Cerberus-Tickets#commands',
+    'https://cerberustickets.wispbyte.app/#not-a-known-topic',
+    'https://cerberustickets.wispbyte.app/?redirect=evil#commands',
+  ]
+  for(const source of cases){
+    const f=input()
+    const run=handler({DISCORD_GUILD_ID:'guild',VEYRA_SUPPORT_ORIGIN:'https://support.example'},()=>assert.fail(),async()=>({
+      createSupportClient:()=>({lookup:async()=>({answer:'Published ticket documentation.',sources:[source]})}),
+    }))
+    await run(f.i)
+    assert.equal(f.replies[0].content,'Published ticket documentation.\n\nPublic documentation: <https://github.com/Veyra-AI-Studio/Veyra-AI>',source)
+  }
+})
+test('the pinned SDK still maps the two legacy FAQ sources to working canonical Tickets documentation',async()=>{
+  const {createSupportClient,SUPPORT_TOPICS}=await import('@lowtidecoder/veyra-support')
+  for(const [topic,legacy,canonical] of [['open-ticket',oldTicketCommands,ticketCommands],['ticket-privacy',oldTicketPrivacy,ticketPrivacy]]){
+    const f=input({options:{getString:()=>topic}})
+    const origin='https://support.example.com'
+    let fetched=0
+    const run=handler({DISCORD_GUILD_ID:'guild',VEYRA_SUPPORT_ORIGIN:origin},()=>assert.fail(),async()=>({
+      createSupportClient(opts){
+        return createSupportClient({...opts,fetch:async(url,req)=>{
+          fetched++
+          assert.equal(String(url),origin+'/v1/lookup')
+          const question=SUPPORT_TOPICS[topic].question
+          assert.deepEqual(JSON.parse(req.body),{question})
+          assert.equal(req.credentials,'omit')
+          assert.equal(req.redirect,'error')
+          return new Response(JSON.stringify({version:'1',matched:true,id:topic,question,answer:'Published ticket documentation.',sources:[{title:'Guide',url:legacy}]}),{headers:{'Content-Type':'application/json'}})
+        }})
+      }
+    }))
+    await run(f.i)
+    assert.equal(fetched,1)
+    assert.match(f.replies[0].content,/Published ticket documentation/)
+    assert.ok(f.replies[0].content.includes('<'+canonical+'>'))
+    assert.ok(!f.replies[0].content.includes('wispbyte.app'))
+    assert.deepEqual(f.replies[0].allowedMentions,{parse:[]})
+  }
+})
